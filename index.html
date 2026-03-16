@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+  <title>Айбек & Айгерим | Свадебное приглашение</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: 'Inter', sans-serif;
+      color: #4b3640;
+      background:
+        linear-gradient(rgba(78, 46, 58, 0.30), rgba(78, 46, 58, 0.30)),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat fixed;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 250, 252, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(206, 166, 180, 0.35);
+      border-radius: 28px;
+      padding: 48px 34px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(78, 46, 58, 0.14);
+    }
+
+    .invite-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #b17a8f;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .top-ornament {
+      font-size: 1.3rem;
+      color: #d59aae;
+      margin-bottom: 20px;
+    }
+
+    .names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.6rem;
+      font-weight: 600;
+      line-height: 1.05;
+      color: #5a3d47;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .amp {
+      display: block;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.6rem;
+      color: #d08ea3;
+      font-weight: 400;
+      margin: 6px 0;
+    }
+
+    .subtitle {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: #bf7d95;
+      margin-bottom: 22px;
+      font-weight: 400;
+    }
+
+    .date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: #8f5a6d;
+      margin-bottom: 26px;
+      letter-spacing: 2px;
+    }
+
+    .info-box {
+      border: 1px solid #efd8df;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.72);
+      padding: 24px 20px;
+      margin-bottom: 24px;
+    }
+
+    .venue {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: #5a3d47;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .address,
+    .time,
+    .contact-person {
+      color: #735862;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .time {
+      margin-top: 10px;
+      color: #b06d85;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .divider {
+      width: 70px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #dca5b7, transparent);
+      margin: 26px auto;
+      border: none;
+    }
+
+    .quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: #7c5a67;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .rsvp-text {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: #b17a8f;
+      margin-bottom: 20px;
+    }
+
+    .phone-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 320px;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 15px 24px;
+      background: linear-gradient(135deg, #c8849b, #a96479);
+      color: white;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      transition: transform .2s ease, box-shadow .2s ease;
+      box-shadow: 0 10px 24px rgba(181, 116, 138, 0.28);
+    }
+
+    .phone-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(181, 116, 138, 0.34);
+    }
+
+    .contact-person {
+      margin-top: 18px;
+    }
+
+    .city {
+      margin-top: 24px;
+      color: #b17a8f;
+      font-size: 0.78rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 38px 22px;
+        border-radius: 22px;
+      }
+
+      .names {
+        font-size: 2.8rem;
+      }
+
+      .amp {
+        font-size: 2.2rem;
+      }
+
+      .subtitle {
+        font-size: 1.7rem;
+      }
+
+      .date {
+        font-size: 1.5rem;
+      }
+
+      .venue {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      html { font-size: 14px; }
+      .names { font-size: 2.4rem; }
+      .amp { font-size: 2rem; }
+      .subtitle { font-size: 1.5rem; }
+      .phone-btn { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="invite-label">Свадебное приглашение</div>
+    <div class="top-ornament"><i class="fa-solid fa-heart"></i></div>
+
+    <h1 class="names">
+      Айбек
+      <span class="amp">&</span>
+      Айгерим
+    </h1>
+
+    <div class="subtitle">Приглашаем разделить с нами счастье</div>
+    <div class="date">26 июня 2026</div>
+
+    <div class="info-box">
+      <div class="venue">Ресторан «Дәстүрлік»</div>
+      <div class="address">г. Астана, пр. Тауелсиздик, 15</div>
+      <div class="time">Начало в 18:00</div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="quote">«Будем счастливы видеть вас в этот особенный день»</div>
+
+    <div class="rsvp-text">Пожалуйста, подтвердите присутствие</div>
+
+    <a href="tel:+77771234567" class="phone-btn">
+      <i class="fas fa-phone-alt"></i>
+      Позвонить
+    </a>
+
+    <div class="contact-person">Айгуль, организатор: +7 (777) 123-45-67</div>
+    <div class="city">Астана • 2026</div>
+  </div>
+</body>
+</html>
