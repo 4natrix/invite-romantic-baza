@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
-  <title>Айбек & Айгерим | Свадебное приглашение</title>
+  <title id="pageTitle">Айбек & Айгерим | Свадебное приглашение</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,6 +33,13 @@
         url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat fixed;
     }
 
+    @media (max-width: 768px) {
+      body {
+        background-attachment: scroll;
+        padding: 14px;
+      }
+    }
+
     .card {
       width: 100%;
       max-width: 680px;
@@ -40,7 +47,7 @@
       backdrop-filter: blur(8px);
       border: 1px solid rgba(206, 166, 180, 0.35);
       border-radius: 28px;
-      padding: 48px 34px;
+      padding: clamp(32px, 6vw, 48px) clamp(20px, 5vw, 34px);
       text-align: center;
       box-shadow: 0 20px 60px rgba(78, 46, 58, 0.14);
     }
@@ -62,7 +69,7 @@
 
     .names {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 3.6rem;
+      font-size: clamp(2.4rem, 8vw, 3.6rem);
       font-weight: 600;
       line-height: 1.05;
       color: #5a3d47;
@@ -73,7 +80,7 @@
     .amp {
       display: block;
       font-family: 'Great Vibes', cursive;
-      font-size: 2.6rem;
+      font-size: clamp(2rem, 6vw, 2.6rem);
       color: #d08ea3;
       font-weight: 400;
       margin: 6px 0;
@@ -81,7 +88,7 @@
 
     .subtitle {
       font-family: 'Great Vibes', cursive;
-      font-size: 2rem;
+      font-size: clamp(1.5rem, 5vw, 2rem);
       color: #bf7d95;
       margin-bottom: 22px;
       font-weight: 400;
@@ -89,7 +96,7 @@
 
     .date {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.9rem;
+      font-size: clamp(1.5rem, 4.5vw, 1.9rem);
       color: #8f5a6d;
       margin-bottom: 26px;
       letter-spacing: 2px;
@@ -105,7 +112,7 @@
 
     .venue {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.9rem;
+      font-size: clamp(1.5rem, 4.5vw, 1.9rem);
       color: #5a3d47;
       margin-bottom: 6px;
       font-weight: 600;
@@ -138,7 +145,7 @@
 
     .quote {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.55rem;
+      font-size: clamp(1.25rem, 4vw, 1.55rem);
       color: #7c5a67;
       font-style: italic;
       margin-bottom: 20px;
@@ -149,25 +156,55 @@
       text-transform: uppercase;
       letter-spacing: 0.25em;
       color: #b17a8f;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
-    .phone-btn {
+    .actions-stack {
+      max-width: 340px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guest-name-input {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid #e7c6d2;
+      background: rgba(255, 255, 255, 0.9);
+      color: #4b3640;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .guest-name-input:focus {
+      border-color: #c07d95;
+      background: #ffffff;
+    }
+
+    .phone-btn,
+    .wa-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       width: 100%;
-      max-width: 320px;
       text-decoration: none;
       border-radius: 999px;
       padding: 15px 24px;
-      background: linear-gradient(135deg, #c8849b, #a96479);
-      color: white;
-      font-size: 0.86rem;
+      color: #ffffff;
+      font-size: 0.84rem;
       text-transform: uppercase;
       letter-spacing: 0.2em;
       transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .phone-btn {
+      background: linear-gradient(135deg, #c8849b, #a96479);
       box-shadow: 0 10px 24px rgba(181, 116, 138, 0.28);
     }
 
@@ -176,8 +213,24 @@
       box-shadow: 0 14px 28px rgba(181, 116, 138, 0.34);
     }
 
+    .wa-btn {
+      background: #5a3d47;
+      box-shadow: 0 10px 22px rgba(90, 61, 71, 0.22);
+    }
+
+    .wa-btn:hover {
+      transform: translateY(-2px);
+      background: #734f5c;
+    }
+
     .contact-person {
       margin-top: 18px;
+    }
+
+    .contact-person a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px dashed #d59aae;
     }
 
     .city {
@@ -188,75 +241,171 @@
       text-transform: uppercase;
     }
 
-    @media (max-width: 600px) {
-      .card {
-        padding: 38px 22px;
-        border-radius: 22px;
-      }
-
-      .names {
-        font-size: 2.8rem;
-      }
-
-      .amp {
-        font-size: 2.2rem;
-      }
-
-      .subtitle {
-        font-size: 1.7rem;
-      }
-
-      .date {
-        font-size: 1.5rem;
-      }
-
-      .venue {
-        font-size: 1.5rem;
-      }
-    }
-
-    @media (max-width: 400px) {
-      html { font-size: 14px; }
-      .names { font-size: 2.4rem; }
-      .amp { font-size: 2rem; }
-      .subtitle { font-size: 1.5rem; }
-      .phone-btn { max-width: 100%; }
+    h1, h2, h3, p, div, span, a {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="invite-label">Свадебное приглашение</div>
+    <div class="invite-label" id="inviteLabel">Свадебное приглашение</div>
     <div class="top-ornament"><i class="fa-solid fa-heart"></i></div>
 
     <h1 class="names">
-      Айбек
-      <span class="amp">&</span>
-      Айгерим
+      <span id="groomName">Айбек</span>
+      <span class="amp" id="ampSymbol">&</span>
+      <span id="brideName">Айгерим</span>
     </h1>
 
-    <div class="subtitle">Приглашаем разделить с нами счастье</div>
-    <div class="date">26 июня 2026</div>
+    <div class="subtitle" id="subtitleText">Приглашаем разделить с нами счастье</div>
+    <div class="date" id="eventDate">27 июня 2027</div>
 
     <div class="info-box">
-      <div class="venue">Ресторан «Дәстүрлік»</div>
-      <div class="address">г. Астана, пр. Тауелсиздик, 15</div>
-      <div class="time">Начало в 18:00</div>
+      <div class="venue" id="venueName">Ресторан «Дәстүрлік»</div>
+      <div class="address" id="venueAddress">г. Астана, пр. Тауелсиздик, 15</div>
+      <div class="time" id="venueTime">Начало в 18:00</div>
     </div>
 
     <hr class="divider">
 
-    <div class="quote">«Будем счастливы видеть вас в этот особенный день»</div>
+    <div class="quote" id="quoteText">«Будем счастливы видеть вас в этот особенный день»</div>
 
-    <div class="rsvp-text">Пожалуйста, подтвердите присутствие</div>
+    <div class="rsvp-text" id="rsvpText">Пожалуйста, подтвердите присутствие</div>
 
-    <a href="tel:+77771234567" class="phone-btn">
-      <i class="fas fa-phone-alt"></i>
-      Позвонить
-    </a>
+    <div class="actions-stack">
+      <a id="callBtn" href="tel:+77771234567" class="phone-btn">
+        <i class="fas fa-phone-alt"></i>
+        <span id="callBtnLabel">Позвонить</span>
+      </a>
 
-    <div class="contact-person">Айгуль, организатор: +7 (777) 123-45-67</div>
-    <div class="city">Астана • 2026</div>
+      <input
+        type="text"
+        id="guestFullName"
+        class="guest-name-input"
+        placeholder="Фамилия и имя"
+        autocomplete="name"
+      >
+
+      <a id="waConfirmBtn" href="#" target="_blank" rel="noopener noreferrer" class="wa-btn">
+        <i class="fab fa-whatsapp"></i>
+        <span id="waBtnLabel">Подтвердить в WhatsApp</span>
+      </a>
+    </div>
+
+    <div class="contact-person" id="contactPerson">
+      Айгуль, организатор: <a id="contactPhoneLink" href="tel:+77771234567">+7 (777) 123-45-67</a>
+    </div>
+    <div class="city" id="footerCity">Астана • 2027</div>
   </div>
+
+  <script>
+    const EVENT_CONFIG = {
+      pageTitle: "Айбек & Айгерим | Свадебное приглашение",
+      bgImage: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80",
+      inviteLabel: "Свадебное приглашение",
+      groomName: "Айбек",
+      ampSymbol: "&",
+      brideName: "Айгерим",
+      subtitle: "Приглашаем разделить с нами счастье",
+      dateText: "27 июня 2027",
+      venueName: "Ресторан «Дәстүрлік»",
+      venueAddress: "г. Астана, пр. Тауелсиздик, 15",
+      venueTime: "Начало в 18:00",
+      quote: "«Будем счастливы видеть вас в этот особенный день»",
+      rsvpText: "Пожалуйста, подтвердите присутствие",
+      callButtonText: "Позвонить",
+      organizerName: "Айгуль, организатор",
+      phoneDisplay: "+7 (777) 123-45-67",
+      phoneTel: "+77771234567",
+      waPhone: "77771234567",
+      placeholderName: "Фамилия и имя",
+      waButtonText: "Подтвердить в WhatsApp",
+      messageWithName: "Здравствуйте! Я {name}, буду на свадьбе 27 июня 2027.",
+      messageWithoutName: "Здравствуйте! Буду на свадьбе 27 июня 2027.",
+      cityFooter: "Астана • 2027"
+    };
+
+    function setText(id, val) {
+      const el = document.getElementById(id);
+      if (el && val !== undefined) el.textContent = val;
+    }
+
+    function updateWaLink() {
+      const waBtn = document.getElementById("waConfirmBtn");
+      if (!waBtn) return;
+
+      const digits = String(EVENT_CONFIG.waPhone || EVENT_CONFIG.phoneDisplay || "").replace(/\D/g, "");
+      if (!digits) {
+        waBtn.href = "#";
+        return;
+      }
+
+      const input = document.getElementById("guestFullName");
+      const guestName = input ? input.value.trim() : "";
+      const template = guestName
+        ? EVENT_CONFIG.messageWithName
+        : EVENT_CONFIG.messageWithoutName;
+      const finalText = String(template || "").replace("{name}", guestName);
+
+      waBtn.href = `https://wa.me/${digits}?text=${encodeURIComponent(finalText)}`;
+    }
+
+    (function applyConfig() {
+      if (EVENT_CONFIG.pageTitle) document.title = EVENT_CONFIG.pageTitle;
+
+      if (EVENT_CONFIG.bgImage) {
+        document.body.style.backgroundImage =
+          `linear-gradient(rgba(78, 46, 58, 0.30), rgba(78, 46, 58, 0.30)), url('${EVENT_CONFIG.bgImage}')`;
+      }
+
+      setText("inviteLabel", EVENT_CONFIG.inviteLabel);
+      setText("groomName", EVENT_CONFIG.groomName);
+      setText("ampSymbol", EVENT_CONFIG.ampSymbol);
+      setText("brideName", EVENT_CONFIG.brideName);
+      setText("subtitleText", EVENT_CONFIG.subtitle);
+      setText("eventDate", EVENT_CONFIG.dateText);
+      setText("venueName", EVENT_CONFIG.venueName);
+      setText("venueAddress", EVENT_CONFIG.venueAddress);
+      setText("venueTime", EVENT_CONFIG.venueTime);
+      setText("quoteText", EVENT_CONFIG.quote);
+      setText("rsvpText", EVENT_CONFIG.rsvpText);
+      setText("callBtnLabel", EVENT_CONFIG.callButtonText);
+      setText("waBtnLabel", EVENT_CONFIG.waButtonText);
+      setText("footerCity", EVENT_CONFIG.cityFooter);
+
+      const nameInput = document.getElementById("guestFullName");
+      if (nameInput && EVENT_CONFIG.placeholderName) {
+        nameInput.placeholder = EVENT_CONFIG.placeholderName;
+      }
+
+      const callBtn = document.getElementById("callBtn");
+      const contactPerson = document.getElementById("contactPerson");
+
+      if (callBtn && EVENT_CONFIG.phoneTel) {
+        callBtn.href = `tel:${EVENT_CONFIG.phoneTel}`;
+      }
+
+      if (contactPerson) {
+        contactPerson.innerHTML = "";
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = `${EVENT_CONFIG.organizerName || ""}: `;
+        contactPerson.appendChild(labelSpan);
+
+        const linkEl = document.createElement("a");
+        linkEl.id = "contactPhoneLink";
+        linkEl.textContent = EVENT_CONFIG.phoneDisplay || "";
+        if (EVENT_CONFIG.phoneTel) linkEl.href = `tel:${EVENT_CONFIG.phoneTel}`;
+        contactPerson.appendChild(linkEl);
+      }
+
+      updateWaLink();
+    })();
+
+    const guestInput = document.getElementById("guestFullName");
+    const waConfirmBtn = document.getElementById("waConfirmBtn");
+    if (guestInput) guestInput.addEventListener("input", updateWaLink);
+    if (waConfirmBtn) waConfirmBtn.addEventListener("click", updateWaLink);
+  </script>
 </body>
 </html>
